@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Cover multiple earlier system messages across the compression boundary in `tests/test_compress.py` (#42).
 - Maintainers now use the internal reviewer for local Gate checks.
 
 ## [0.2.5] - 2026-12-31
