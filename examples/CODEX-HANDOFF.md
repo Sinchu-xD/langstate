@@ -3,7 +3,13 @@
 Start with the original message and the proposed note. If all you have is a
 summary, ask for the saved original before checking it. Use approved text only.
 The agent sees the text you provide. The phrase check runs locally with
-[uv](https://docs.astral.sh/uv/) and downloads LangState 0.2.5 on first use.
+[uv](https://docs.astral.sh/uv/) and uses the LangState version pinned in the skill.
+
+The check needs writable temporary files, a writable uv cache and, on a
+cold cache, access to PyPI. A read-only sandbox can block the files. A
+workspace sandbox may block the cache or network. Review any requested
+permission before approving it. If the check cannot run under your policy,
+report it as unverified. You can still compare the two texts manually.
 
 ## Try a handoff in a clean project
 
