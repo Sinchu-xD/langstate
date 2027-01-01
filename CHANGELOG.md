@@ -1,10 +1,17 @@
 # Changelog
 
-## Unreleased
+## [0.2.6] - 2027-01-01
 
 - Cover multiple earlier system messages across the compression boundary in `tests/test_compress.py` (#42).
+- Add a portable plugin manifest and a [Codex handoff example](examples/CODEX-HANDOFF.md)
+  that separates missing phrases from changes in meaning.
 - Package the `langstate-handoff` skill as a Claude Code plugin. The skill now says when to use it
   and reads the texts from files.
+- Fix: `compress` keeps `developer` messages word for word, as it already did for `system`
+  messages. Earlier versions sent older ones to the summarizer and removed them from the result.
+  If you relied on developer messages being summarized, expect longer results.
+- Fix: `validate` reads the text parts of messages whose content is a list instead of raising
+  `TypeError`. Images and other parts are skipped and not counted.
 - Maintainers now use the internal reviewer for local Gate checks.
 
 ## [0.2.5] - 2026-12-31
