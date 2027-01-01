@@ -294,6 +294,9 @@ def test_multiple_earlier_system_messages_are_preserved_ahead_of_scaffold():
         assert m["content"] in prompts[0]
     for s in (sys_one, sys_two, sys_tail):
         assert s["content"] not in prompts[0]
+    for m in tail_messages:
+        if m["role"] != "system":
+            assert m["content"] not in prompts[0]
 
     # preserve_recent=0 retains all system messages ahead of the scaffold without a recent tail.
     prompts_zero = []

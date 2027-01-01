@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Cover multiple earlier system messages across the compression boundary in `tests/test_compress.py` (#42).
+- Package the `langstate-handoff` skill as a Claude Code plugin. The skill now says when to use it
+  and reads the texts from files.
 - Maintainers now use the internal reviewer for local Gate checks.
 
 ## [0.2.5] - 2026-12-31
