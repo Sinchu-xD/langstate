@@ -26,8 +26,9 @@ accepting the handoff. A literal receipt alone cannot settle the meaning.
 ## Install from a local checkout
 
 For Codex CLI with `codex plugin`, run the following from the repository root
-in a POSIX shell. The temporary marketplace points to this checkout. Keep the
-shell open until cleanup. Stop if any command fails. The folder called `claude-plugin` contains a
+in a POSIX shell. The temporary marketplace copies the plugin from this checkout. Keep
+the shell open until cleanup. Run one command at a time and stop on error.
+The folder called `claude-plugin` contains a
 [portable manifest](../claude-plugin/plugin.json) and a single shared
 [skill](../claude-plugin/skills/langstate-handoff/SKILL.md).
 
@@ -53,6 +54,11 @@ codex plugin marketplace add "$market"
 codex plugin add "langstate@$catalog"
 codex plugin list --marketplace "$catalog"
 ```
+
+If marketplace registration succeeded but installation failed, check
+`codex plugin list --marketplace "$catalog"` before retrying. If it lists
+no installed plugin, run only `codex plugin marketplace remove "$catalog"`.
+If LangState is installed, use both cleanup commands below.
 
 Start a new Codex session outside this checkout for the example. The repository
 itself also includes a standalone skill, which could mask a missing install.
